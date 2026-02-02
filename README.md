@@ -47,7 +47,7 @@ This project simulates a **real SaaS customer support system** like Zendesk / Fr
 
 ## ⚙️ How to Run the Project (Step-by-Step)
 
-### 1️⃣ Clone Repository
+1️⃣ Clone Repository
 ```bash
 git clone https://github.com/YOUR_USERNAME/ai-customer-support-chatbot.git
 cd ai-customer-support-chatbot
@@ -86,7 +86,7 @@ API Docs → http://127.0.0.1:8000/docs
 open this URL in Browser frontend/index.html
 for admin page frontend/admin.html
 
-👨‍💻 Author
+### 👨‍💻 Author
 Sky Pawar
 Software Developer
 
