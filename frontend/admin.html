@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin – Support Tickets</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ddd; padding: 10px; }
+    th { background: #f4f4f4; }
+  </style>
+</head>
+<body>
+
+<h2>Support Tickets</h2>
+
+<table id="tickets">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>User ID</th>
+      <th>Issue</th>
+      <th>Status</th>
+      <th>Created</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+function loadTickets() {
+  fetch("http://127.0.0.1:8000/admin/tickets")
+    .then(res => res.json())
+    .then(data => {
+      const tbody = document.querySelector("#tickets tbody");
+      tbody.innerHTML = "";
+      data.forEach(t => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${t.id}</td>
+          <td>${t.user_id}</td>
+          <td>${t.issue}</td>
+          <td>${t.status}</td>
+          <td>${t.created_at}</td>
+          <td>
+            ${
+              t.status === "open"
+                ? `<button onclick="updateStatus(${t.id}, 'closed')">Close</button>`
+                : `<button onclick="updateStatus(${t.id}, 'open')">Reopen</button>`
+            }
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    });
+}
+
+function updateStatus(id, status) {
+  fetch(`http://127.0.0.1:8000/admin/tickets/${id}/status`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ status })
+  })
+  .then(() => loadTickets());
+}
+
+loadTickets();
+</script>
+
+
+</body>
+</html>
