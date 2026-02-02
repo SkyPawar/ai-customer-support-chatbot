@@ -85,3 +85,8 @@ API Docs → http://127.0.0.1:8000/docs
 5️⃣ Run Frontend
 open this URL in Browser frontend/index.html
 for admin page frontend/admin.html
+
+👨‍💻 Author
+Sky Pawar
+Software Developer
+
